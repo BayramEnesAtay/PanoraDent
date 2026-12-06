@@ -11,7 +11,9 @@ py -m venv .venv
 .\.venv\Scripts\python.exe app_desktop.py
 ```
 
-Proje kökündeki `tooth_best.pt` dosyasını kullanır. **Görüntü aç** (Ctrl+O) ile yerel PNG, JPEG, BMP veya desteklenen TIFF dosyasını seçin ve **Analiz et** düğmesine basın. Model CPU üzerinde çalışır. İlk analizde ağırlıklar yüklenir.
+Model ağırlığı için Google Drive indirme bağlantısı daha sonra bu bölüme eklenecektir. İndirdiğiniz ağırlığı `tooth_best.pt` adıyla proje köküne, `app_desktop.py` ile aynı klasöre yerleştirin.
+
+**Görüntü aç** (Ctrl+O) ile yerel PNG, JPEG, BMP veya desteklenen TIFF dosyasını seçin ve **Analiz et** düğmesine basın. Model CPU üzerinde çalışır. İlk analizde ağırlıklar yüklenir.
 
 Model 32 kalıcı diş numarasını (FDI) tahmin eder. Tespit listesinden veya kutudan seçim yaptığınızda ilgili dişin yakın görünümü açılır. Model skoru, dedektörün tahmin skorudur. Bu ağırlığın etiketleri diş numaralarıyla sınırlıdır ve patoloji sınıflandırması içermez.
 

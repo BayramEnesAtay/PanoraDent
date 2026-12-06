@@ -9,3 +9,6 @@ __pycache__/
 .aws/
 .env
 .env.*
+*.pt
+*.pth
+*.onnx
