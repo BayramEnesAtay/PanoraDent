@@ -10,6 +10,7 @@ For the project overview and Google Drive link to the model weights, see the **R
 notebooks/
   01_prepare_data.ipynb       Colab: prepare the YOLO tooth dataset
   02_train_teeth.ipynb        Colab: train, resume, evaluate, and preview
+  03_compare_yolo_detectors.ipynb  Colab: compare medium detectors
   dataset_exploration.py      Inspect source annotation files
 src/
   convert_dentex.py          Local DENTEX conversion pipeline
@@ -23,6 +24,12 @@ requirements.txt              Local Python dependencies
 ```
 
 `data/raw/`, `data/processed/`, `models/`, and `runs/` are local working directories. They and their large contents are not part of the Git repository.
+
+## Medium model comparison in Colab
+
+Open [the comparison notebook](notebooks/03_compare_yolo_detectors.ipynb) and run its first code cell to check the existing Drive package. The notebook expects the PanoraDent shortcut in My Drive and reads PanoraDent/datasets/teeth_v1.zip from there.
+
+Start with the default smoke run on a Colab GPU, then switch to full for the 50-epoch YOLOv8m run. Use the same package, splits, resolution, batch and seed for YOLO11m and YOLO26m. The notebook saves checkpoints and results by model and run settings under PanoraDent-deneyler in My Drive. Compare validation results first. Run the test evaluation for the chosen model after selection.
 
 ## Reproduce the recorded tooth-detector experiment
 
