@@ -1,0 +1,22 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.crdownload
+
+# Ham veri, türetilmiş veri, arşivler ve model ağırlıkları Drive'da tutulur.
+data/raw/
+data/processed/
+runs/
+checkpoints/
+*.zip
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.weights
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
