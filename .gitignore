@@ -1,0 +1,11 @@
+.venv/
+.qt-runtime/
+.model-runtime/
+__pycache__/
+*.py[cod]
+.agents/
+.agent/
+.codex/
+.aws/
+.env
+.env.*
