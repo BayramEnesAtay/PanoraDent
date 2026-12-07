@@ -13,4 +13,4 @@ For each model, the training run selected its checkpoint using validation box mA
 
 YOLO11m led on validation box mAP50–95. YOLO26m led on the shared test set, 2.46 percentage points ahead of YOLOv8n and 0.20 points ahead of YOLOv8m on box mAP50–95. The gap between the three medium models was below 0.65 percentage points on this test split.
 
-The test table was transcribed from the Drive preview of the Colab export `model_test_comparison.csv` and rounded to two decimal places. The dataset and trained weights are stored in Drive.
+The table rounds the values from the [original Colab test export](model_test_comparison.csv) to two decimal places. The dataset and trained weights are stored in Drive.
