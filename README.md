@@ -29,7 +29,7 @@ requirements.txt              Local Python dependencies
 
 Open [the comparison notebook](notebooks/03_compare_yolo_detectors.ipynb) and run its first code cell to check the existing Drive package. The notebook expects the PanoraDent shortcut in My Drive and reads PanoraDent/datasets/teeth_v1.zip from there.
 
-Start with the default smoke run on a Colab GPU, then switch to full for the 50-epoch YOLOv8m run. Use the same package, splits, resolution, batch and seed for YOLO11m and YOLO26m. The notebook saves checkpoints and results by model and run settings under PanoraDent-deneyler in My Drive. Compare validation results first. Run the test evaluation for the chosen model after selection.
+Start with the default smoke run on a Colab GPU, then switch to full for the 50-epoch YOLOv8m run. Use the same package, splits, resolution, batch and seed for YOLO11m and YOLO26m. The notebook saves checkpoints and results by model and run settings under PanoraDent-deneyler in My Drive. Select each model's checkpoint on validation, then evaluate all four checkpoints on the same test split. See the [comparison results](results/yolo_detection/README.md) and the [architecture plan](MIMARI_PLAN.md).
 
 ## Reproduce the recorded tooth-detector experiment
 
