@@ -51,11 +51,11 @@ Maskeli veri için hasta kimliği mevcutsa hasta bazında bölme yap ve aynı g�
 
 **Sınır hatasını yorumlama.** Gerçek maskede 1.000 piksel varsa, 10 pikseli kaçırıp dışarıya 10 piksel ekleyen tahminin IoU değeri 990/1.010, yaklaşık %98 olur. Ancak bu 10 piksel ince bir kök ucunu kapsıyorsa şekil hatası belirgin olabilir. Sonuç sayfasında aynı örnekler üzerinde gerçek konturu ve iki modelin tahminini göster. Kök ucu kaybı, komşu dişlerin birleşmesi ve doğru kontura yanlış FDI verilmesi ayrı hata örnekleridir.
 
-### Bir sonraki çalışma oturumu
+### Tamamlanan YOLO26m-seg koşusu
 
-1. Ham DENTEX enumeration verisinde diş başına segmentasyon alanını incele. Birkaç panoramada konturları FDI numaralarıyla üst üste çiz. Özellikle komşu dişlerin, köklerin ve azıların etiketlerini kontrol et.
-2. Konturlar boşsa veya dikdörtgen çıkarsa FDI numaralı gerçek maskeler sunan bir veri kaynağına geç. Erişimi ve etiket kapsamını doğrula. Aynı görüntüdeki komşu dişlerin ayrı maskeleri olduğunu görsel olarak kontrol et.
-3. Uygun veriyle ortak eğitim, doğrulama ve test listesini sabitle. YOLO26m-seg için küçük bir Colab denemesi çalıştır ve tahmin maskelerini orijinal röntgenin üstünde göster. Mask R-CNN karşılaştırmasını aynı veri bölmesiyle hazırla. Bu oturumun hedefi veri kaynağını doğrulamak ve uygun etiketler erişilebilir durumdaysa kısa denemeyi tamamlamak.
+Ham poligonlar aynı 634 röntgenle eşleştirildi ve 18.095 diş etiketi YOLO segmentasyon formatına dönüştürüldü. 444 eğitim, 95 doğrulama ve 95 test görüntüsü önceki bölmeleri koruyor. YOLO26m-seg eğitiminde en iyi doğrulama maske mAP50–95 skoru 16. epoch'ta %56,41 oldu. Eğitim 36. epoch'ta durdu. Dışa aktarılan ağırlığın ayrı doğrulama ölçümünde maske mAP50–95 %56,20, kutu mAP50–95 %58,08 olarak ölçüldü. [Doğrulama sonuçları](results/yolo26m_seg/README.md)
+
+Colab önizlemesi yarı saydam maskeleri ve FDI numaralarını çiziyor. Masaüstü entegrasyonu, ortak test ölçümü ve aynı veri bölmesiyle Mask R-CNN karşılaştırması sıradaki işler.
 
 ## 3. Masaüstüne aktarım ve deney kayıtları
 

@@ -31,6 +31,22 @@ Open [the comparison notebook](notebooks/03_compare_yolo_detectors.ipynb) and ru
 
 Start with the default smoke run on a Colab GPU, then switch to full for the 50-epoch YOLOv8m run. Use the same package, splits, resolution, batch and seed for YOLO11m and YOLO26m. The notebook saves checkpoints and results by model and run settings under PanoraDent-deneyler in My Drive. Select each model's checkpoint on validation, then evaluate all four checkpoints on the same test split. See the [comparison results](results/yolo_detection/README.md) and the [architecture plan](MIMARI_PLAN.md).
 
+## YOLO26m-seg instance segmentation
+
+The segmentation experiment predicts one mask and one FDI class per tooth. The [Colab notebook](notebooks/04_train_yolo26m_seg.ipynb) reads the prepared ZIP from My Drive under PanoraDent-deneyler/datasets. Start with the smoke run before launching full training on a GPU. Results and checkpoints are written to PanoraDent-deneyler/segmentasyon. The notebook also exports previews showing the masks and FDI labels.
+
+### Prepare the segmentation ZIP
+
+Use Python 3.11 or newer, the existing tooth detection package and the original DENTEX quadrant-enumeration JSON. The annotation file is training_data/quadrant_enumeration/train_quadrant_enumeration.json inside the official training archive. [DENTEX data archive](https://zenodo.org/records/7812323)
+
+~~~bash
+python src/prepare_dentex_segmentation.py data/processed/teeth_v1.zip data/raw/train_quadrant_enumeration.json data/processed/teeth_seg_v1.zip
+~~~
+
+The converter preserves the 444/95/95 image split and the 32-class mapping. Each new label row contains the FDI class index and width- and height-normalized polygon coordinates. The ZIP contains the original images, split lists, polygon labels and data.yaml. Upload the prepared ZIP to Drive for the Colab run.
+
+See the [recorded YOLO26m-seg results](results/yolo26m_seg/README.md) for the validation metrics and epoch history.
+
 ## Reproduce the recorded tooth-detector experiment
 
 1. Open [`01_prepare_data.ipynb`](notebooks/01_prepare_data.ipynb) in Google Colab. It uses an existing `/MyDrive/DENTEX/datasets/teeth_v1.zip` when available. Otherwise it builds that package from `dentex_teeth_subset.zip` uploaded to Colab or stored in Drive under `raw/`; if neither exists, it downloads the official training archive. Update `drive_root` in the first configuration cell if your Drive layout differs.
