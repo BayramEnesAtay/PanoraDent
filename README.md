@@ -1,6 +1,6 @@
-# DENTEX tooth detection and FDI numbering
+# DENTEX tooth detection and instance segmentation
 
-This branch contains the code and recorded results for a 32-class tooth detector trained on DENTEX panoramic dental X-rays. The detector predicts a bounding box and an FDI number for each tooth. Scripts for a separate finding detector are also included, but no trained finding-detector weights or validated finding-detector results are included here.
+This branch contains DENTEX experiments for tooth detection, 32-class FDI numbering and instance segmentation. It includes the YOLO detector comparison and the YOLO26m-seg versus Mask R-CNN comparison.
 
 For the project overview and Google Drive link to the model weights, see the **README on the `main` branch**. The data preparation notebook links to the official DENTEX dataset source. Large datasets, checkpoints, and weights are intentionally excluded from Git.
 
@@ -11,9 +11,13 @@ notebooks/
   01_prepare_data.ipynb       Colab: prepare the YOLO tooth dataset
   02_train_teeth.ipynb        Colab: train, resume, evaluate, and preview
   03_compare_yolo_detectors.ipynb  Colab: compare medium detectors
+  04_train_yolo26m_seg.ipynb   Colab: train YOLO instance masks
+  05_train_mask_rcnn.ipynb     Colab: train Mask R-CNN
+  06_compare_segmentation_coco.ipynb  Colab: common segmentation evaluation
   dataset_exploration.py      Inspect source annotation files
 src/
   convert_dentex.py          Local DENTEX conversion pipeline
+  prepare_dentex_segmentation.py  Convert original tooth polygons
   train_tooth_detector.py    Local tooth-detector training script
   train_finding_detector.py  Finding-detector training script
   train_diagnosis_classifier.py  Alternative crop-classifier script
@@ -91,10 +95,10 @@ python src/convert_dentex.py --input-dir data/raw --output-dir data/processed
 python src/train_tooth_detector.py --data data/processed/tooth_yolo/data.yaml --epochs 30
 ```
 
-The local converter creates `tooth_yolo/`, `finding_yolo/`, and `diagnosis_crops/` under `data/processed/`. These scripts provide an additional local workflow. The results above come from the Colab notebooks and their prepared `teeth_v1.zip` package.
+The local converter creates `tooth_yolo/`, `finding_yolo/`, and `diagnosis_crops/` under `data/processed/`. These scripts provide an additional local workflow. The recorded YOLOv8n baseline uses teeth_v1.zip. The additional experiments use the packages documented in their sections.
 
 ## Desktop demonstration status
 
-The desktop application is maintained on the `feature/desktop-interface` branch. It requires both tooth-detector and finding-detector weights; a trained finding detector is not included in this branch.
+The desktop application is maintained on the feature/desktop-interface branch. Its current inference pipeline uses the original tooth detector. Integration of segmentation and finding models is planned.
 
 This is a research prototype for visualizing model predictions, not a clinical diagnostic tool.
