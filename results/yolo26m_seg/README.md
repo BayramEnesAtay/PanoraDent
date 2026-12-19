@@ -14,3 +14,5 @@ The detection experiments used the supplied DENTEX boxes. The segmentation evalu
 - [Original validation export](metrics_val.json)
 - [Original epoch history](results.csv)
 - [Training and mask-only previews](../../notebooks/04_train_yolo26m_seg.ipynb)
+
+The separate Ultralytics test report is recorded in [metrics_test.json](metrics_test.json), transcribed from the JSON reported after the Colab test. The [common COCO evaluation](../segmentation_comparison/README.md) provides the shared-protocol comparison with Mask R-CNN.

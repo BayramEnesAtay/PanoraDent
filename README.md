@@ -47,6 +47,10 @@ The converter preserves the 444/95/95 image split and the 32-class mapping. Each
 
 See the [recorded YOLO26m-seg results](results/yolo26m_seg/README.md) for the validation metrics and epoch history.
 
+## Mask R-CNN and common segmentation evaluation
+
+The [Mask R-CNN notebook](notebooks/05_train_mask_rcnn.ipynb) uses the same tooth segmentation package and 444/95/95 image split as YOLO26m-seg. The [common COCO evaluation notebook](notebooks/06_compare_segmentation_coco.ipynb) evaluates both stored weights under the same protocol. See the [Mask R-CNN results](results/maskrcnn_r50_fpn_v2/) and [common test results](results/segmentation_comparison/).
+
 ## Reproduce the recorded tooth-detector experiment
 
 1. Open [`01_prepare_data.ipynb`](notebooks/01_prepare_data.ipynb) in Google Colab. It uses an existing `/MyDrive/DENTEX/datasets/teeth_v1.zip` when available. Otherwise it builds that package from `dentex_teeth_subset.zip` uploaded to Colab or stored in Drive under `raw/`; if neither exists, it downloads the official training archive. Update `drive_root` in the first configuration cell if your Drive layout differs.

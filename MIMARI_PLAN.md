@@ -55,7 +55,13 @@ Maskeli veri için hasta kimliği mevcutsa hasta bazında bölme yap ve aynı g�
 
 Ham poligonlar aynı 634 röntgenle eşleştirildi ve 18.095 diş etiketi YOLO segmentasyon formatına dönüştürüldü. 444 eğitim, 95 doğrulama ve 95 test görüntüsü önceki bölmeleri koruyor. YOLO26m-seg eğitiminde en iyi doğrulama maske mAP50–95 skoru 16. epoch'ta %56,41 oldu. Eğitim 36. epoch'ta durdu. Dışa aktarılan ağırlığın ayrı doğrulama ölçümünde maske mAP50–95 %56,20, kutu mAP50–95 %58,08 olarak ölçüldü. [Doğrulama sonuçları](results/yolo26m_seg/README.md)
 
-Colab önizlemesi yarı saydam maskeleri ve FDI numaralarını çiziyor. Masaüstü entegrasyonu, ortak test ölçümü ve aynı veri bölmesiyle Mask R-CNN karşılaştırması sıradaki işler.
+Colab önizlemesi yarı saydam maskeleri ve FDI numaralarını çiziyor.
+
+### Ortak segmentasyon testi
+
+Mask R-CNN ResNet-50-FPN v2, aynı 444/95/95 görüntü bölmesiyle eğitildi. En iyi epoch 9, doğrulama maske AP50–95 %51,57. Eğitim 29. epoch'ta durdu. Ortak COCOeval testinde Mask R-CNN maske AP50–95 %49,11, YOLO26m-seg %48,62 aldı. Kutu AP50–95 değerleri sırasıyla %48,71 ve %54,09. İki modelin maskeli performansı birbirine yakın. [Ortak test sonuçları](results/segmentation_comparison/)
+
+Segmentasyon eğitimleri tamamlandı. Masaüstü entegrasyonunda tahmin süresi ve FDI tekrarları değerlendirilecek. Bir sonraki eğitim aşaması dental bulgular.
 
 ## 3. Masaüstüne aktarım ve deney kayıtları
 
