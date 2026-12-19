@@ -1,0 +1,10 @@
+{
+  "selected_on": "val",
+  "thresholds": {
+    "impacted": 0.4,
+    "caries": 0.5,
+    "periapical_lesion": 0.9,
+    "deep_caries": 0.3
+  },
+  "weights_sha256": "3788e211d99d51d5b8b2bb20358c04523f6e491fb1abdfc68fd67e77f3e53f37"
+}

@@ -68,3 +68,13 @@ Segmentasyon eğitimleri tamamlandı. Masaüstü entegrasyonunda tahmin süresi 
 Seçilen modelden alınan her maskeyi orijinal röntgen koordinatlarına taşı. Çene çeyreğine bir renk ailesi, yan yana dişlere ayırt edilebilir tonlar ver. Arayüzde yarı saydam dolgu ve ince kontur kullan. Kullanıcı listeden bir FDI seçtiğinde ilgili diş vurgulansın. Yakınlaştırma ve kaydırmada konturun diş üzerinde kaldığını, kesişen maskelerin ayrı ayrı seçilebildiğini ve boş tahminde görüntünün açıldığını kontrol et.
 
 Her Colab koşusu için model adı, veri bölmesi, paket sürümleri, ayarlar, en iyi epoch, doğrulama ölçümleri, eğitim süresi ve örnek çıktılar birlikte saklanacak. Model ağırlıkları Drive’da tutulacak. Nihai raporda kutulu tespit ve maskeli segmentasyon için ayrı sonuç tabloları, seçilen modellerin test sonuçları ve aynı röntgen üzerinde görsel karşılaştırma bulunacak.
+
+## 4. Dental bulgu deneyleri
+
+DENTEX tanı alt kümesindeki 705 röntgen 493/106/106 olarak bölündü. Diş modeliyle ortak olan 260 panoramanın bölmesi korundu, aynı piksel hash'ine sahip görüntüler aynı bölmede tutuldu. Dört bulgu sınıfında 3.528 kutu etiketi hazırlandı.
+
+İlk deney YOLO26m ile tam panoramada bulgu tespiti. En iyi epoch 24, 44. epoch'ta erken durdurma. Genel kutu mAP50–95 doğrulamada %32,27, testte %32,02. [Bulgu dedektörü sonuçları](results/yolo26m_findings/)
+
+İkinci deney mevcut etiketlerden üretilen 9.627 diş görüntüsünde ResNet50 çok etiketli sınıflandırma. Dişin FDI kodu metadata olarak saklandı. 6.873/1.500/1.254 diş örneği aynı panoramik bölmelerden geliyor. %25 çevre payı ve ağırlıklı BCE kullanıldı. En iyi epoch 32. Macro AP doğrulamada %69,88, testte %65,53; macro F1 doğrulamada %69,26 ve testte %61,69. Eşikler doğrulama F1'ine göre seçildi ve testte sabit tutuldu. [Sınıflandırıcı sonuçları](results/resnet50_findings/)
+
+Sonraki iş segmentasyon modelinin tahmin ettiği diş maskelerinden aynı kırpma protokolüyle kesit çıkarıp ResNet50'yi uygulamak. Tam panorama üzerinde FDI ve bulgu çiftlerini karşılaştır; mevcut YOLO26m bulgu dedektörünü de aynı birimle ölç. Böylece uygulamanın bulgu modelini seçebiliriz.

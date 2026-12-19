@@ -1,0 +1,49 @@
+{
+  "model": "resnet50",
+  "task": "multilabel_classification",
+  "split": "test",
+  "teeth": 1254,
+  "threshold_source": "val",
+  "macro_AP": 0.6553395579466674,
+  "macro_precision": 0.7439034093169432,
+  "macro_recall": 0.5585382605199679,
+  "macro_F1": 0.6169076226518851,
+  "per_class": [
+    {
+      "class_name": "impacted",
+      "support": 91,
+      "AP": 0.9656612121643744,
+      "threshold": 0.4,
+      "precision": 0.8947368421052632,
+      "recall": 0.9340659340659341,
+      "F1": 0.9139784946236559
+    },
+    {
+      "class_name": "caries",
+      "support": 328,
+      "AP": 0.6923260400909962,
+      "threshold": 0.5,
+      "precision": 0.673469387755102,
+      "recall": 0.6036585365853658,
+      "F1": 0.6366559485530546
+    },
+    {
+      "class_name": "periapical_lesion",
+      "support": 24,
+      "AP": 0.45077014231291784,
+      "threshold": 0.9,
+      "precision": 0.7777777777777778,
+      "recall": 0.2916666666666667,
+      "F1": 0.42424242424242425
+    },
+    {
+      "class_name": "deep_caries",
+      "support": 84,
+      "AP": 0.5126008372183815,
+      "threshold": 0.3,
+      "precision": 0.6296296296296297,
+      "recall": 0.40476190476190477,
+      "F1": 0.4927536231884058
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# DENTEX tooth detection and instance segmentation
+# DENTEX tooth detection, segmentation and dental findings
 
-This branch contains DENTEX experiments for tooth detection, 32-class FDI numbering and instance segmentation. It includes the YOLO detector comparison and the YOLO26m-seg versus Mask R-CNN comparison.
+This branch contains the recorded PanoraDent DENTEX experiments for tooth detection, FDI numbering, instance segmentation and dental findings. The findings experiments compare a full-panorama YOLO26m detector with a ResNet50 classifier trained on individual tooth crops.
 
 For the project overview and Google Drive link to the model weights, see the **README on the `main` branch**. The data preparation notebook links to the official DENTEX dataset source. Large datasets, checkpoints, and weights are intentionally excluded from Git.
 
@@ -14,10 +14,14 @@ notebooks/
   04_train_yolo26m_seg.ipynb   Colab: train YOLO instance masks
   05_train_mask_rcnn.ipynb     Colab: train Mask R-CNN
   06_compare_segmentation_coco.ipynb  Colab: common segmentation evaluation
+  07_train_tooth_findings.ipynb  Colab: panorama finding detection
+  08_train_resnet50_findings.ipynb  Colab: multi-label tooth classification
   dataset_exploration.py      Inspect source annotation files
 src/
   convert_dentex.py          Local DENTEX conversion pipeline
   prepare_dentex_segmentation.py  Convert original tooth polygons
+  prepare_dentex_findings.py  Prepare abnormal-tooth detection data
+  prepare_dentex_tooth_crops.py  Prepare multi-label tooth crops
   train_tooth_detector.py    Local tooth-detector training script
   train_finding_detector.py  Finding-detector training script
   train_diagnosis_classifier.py  Alternative crop-classifier script
@@ -54,6 +58,24 @@ See the [recorded YOLO26m-seg results](results/yolo26m_seg/README.md) for the va
 ## Mask R-CNN and common segmentation evaluation
 
 The [Mask R-CNN notebook](notebooks/05_train_mask_rcnn.ipynb) uses the same tooth segmentation package and 444/95/95 image split as YOLO26m-seg. The [common COCO evaluation notebook](notebooks/06_compare_segmentation_coco.ipynb) evaluates both stored weights under the same protocol. See the [Mask R-CNN results](results/maskrcnn_r50_fpn_v2/) and [common test results](results/segmentation_comparison/).
+
+## Dental finding experiments
+
+The [YOLO26m notebook](notebooks/07_train_tooth_findings.ipynb) detects the four DENTEX abnormal-tooth categories. The [ResNet50 notebook](notebooks/08_train_resnet50_findings.ipynb) learns four independent labels from individual tooth crops with weighted binary cross-entropy. Both use panorama-level split assignments derived from the existing tooth dataset.
+
+### Prepare the finding packages
+
+Use Python 3.11+ and Pillow. Download the [official DENTEX training archive](https://zenodo.org/records/7812323) and extract its quadrant-enumeration annotation JSON. The existing teeth_seg_v1.zip is produced by the segmentation converter described above.
+
+~~~bash
+python src/prepare_dentex_findings.py data/raw/training_data.zip data/processed/teeth_seg_v1.zip data/processed/findings_v1.zip
+python src/prepare_dentex_tooth_crops.py data/processed/findings_v1.zip data/processed/teeth_seg_v1.zip data/raw/train_quadrant_enumeration.json data/processed/tooth_findings_cls_v1.zip
+~~~
+
+The detection dataset retains the split assignments of 260 exact-image matches with the tooth dataset. Remaining images are grouped by RGB pixel hash and stratified across the four labels. The crop dataset uses the same panorama splits and 25% padding on each side. Original annotations and model weights remain in Drive. Upload the ZIP packages to PanoraDent-deneyler/datasets in My Drive.
+
+- [YOLO26m finding results](results/yolo26m_findings/)
+- [ResNet50 crop classification results](results/resnet50_findings/)
 
 ## Reproduce the recorded tooth-detector experiment
 
