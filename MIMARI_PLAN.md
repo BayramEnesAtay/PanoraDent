@@ -91,3 +91,32 @@ Birleşik sistem için ikinci yaklaşım seçildi. Test farkı küçük, ResNet5
 [Ortak değerlendirme sonuçları](results/end_to_end_findings/README.md) · [Proje özeti](docs/PROJE_OZETI.md)
 
 Sonraki aşama seçilen iki YOLO modelini masaüstü arayüzüne entegre etmek, diş maskelerini ve bulguları birlikte göstermek, CPU tahmin süresini ve uygulama davranışını ölçmektir.
+
+
+## 6. Dengeli örnekleme ve veri artırma deneyi
+
+Bulgu tarafındaki periapikal lezyon sınıfının az temsil edilmesi nedeniyle mevcut YOLO26m 960 piksel bulgu ağırlığından yeni bir ince ayar deneyi başlattık. 78 periapikal lezyonlu eğitim panoraması üç kez örneklendi. 493 özgün eğitim panoramasından 649 liste girdisi oluştu. Yalnızca eğitimde ±5 derece dönüş, ±%3 kaydırma, ±%15 ölçek ve ±%15 parlaklık değişimi uygulandı. Doğrulama ve test bölmeleri korundu. AdamW, 0,0003 başlangıç öğrenme oranı, batch 4, 20 epoch üst sınırı ve 7 epoch erken durdurma ile çalışıldı.
+
+En iyi epoch 2, durma epoch'u 9. Ortak 106 doğrulama panoramasında yeni modelin Macro F1 skoru %48,92, önceki modelin aynı hassas eşik seçimindeki Macro F1 skoru %51,23 oldu. Yeni model çürük F1'ini %44,61'den %47,04'e çıkardı ancak periapikal lezyon F1'i %33,33'ten %22,73'e düştü. Eğitim sınıflandırma kaybı düşerken doğrulama kaybının artması aşırı uyumla tutarlı. Örnekleme ve veri artırma birlikte değiştirilmiştir.
+
+Doğrulama sonucuna göre masaüstü uygulamasında mevcut YOLO26m bulgu dedektörü korunacak. [Deney sonuçları ve gerekçeler](results/yolo26m_balanced_aug/README.md).
+
+
+## 7. Bulgu karar eşiklerinin iyileştirilmesi
+
+Mevcut YOLO26m bulgu dedektörünün ağırlığı ve segmentasyon modeli sabit tutuldu. 106 doğrulama panoramasında sınıf başına F1 eşikleri 0,01 adımlı tarama ile seçildi. Önceki eşik dizisi 0,35/0,20/0,15/0,25 yerine 0,39/0,14/0,15/0,26 seçildi. Eşikler test öncesi sabitlenerek aynı 106 test panoramasında ölçüldü.
+
+| Eşik yaklaşımı | Doğrulama Macro F1 | Test Macro F1 | Test Macro Recall | Test TP / FP |
+| --- | ---: | ---: | ---: | ---: |
+| Önceki F1 | %50,79 | %44,51 | %43,49 | 245 / 280 |
+| Hassas F1 | **%51,24** | **%45,13** | %46,01 | 278 / 380 |
+| F2 | %47,13 | %44,75 | **%58,62** | 359 / 729 |
+
+F1 deney karşılaştırmalarında ana ölçüt olarak korunmuştur. Hassas eşik dizisi testte 33 ek doğru bulgu sağlarken 100 ek yanlış pozitif üretti. Masaüstü prototipinde daha az yanlış pozitif için önceki doğrulama eşikleri (0,35/0,20/0,15/0,25) tercih edildi. Test bölmesi daha önce kullanılmış bir iç değerlendirme kümesidir. [Eşik karşılaştırması](results/finding_thresholds/README.md).
+
+
+## 8. Transformer tabanlı alternatif (RT-DETR-L)
+
+Panoramik görüntülerde dental bulgu tespiti ve diş eşleştirmesi için RT-DETR'nin başarılı sonuç verdiği [Eftimie ve ark., MethodsX 2025](https://doi.org/10.1016/j.mex.2025.103696) çalışmasından hareketle RT-DETR-L alternatifi değerlendirildi. Önceden eğitilmiş COCO ağırlığı, 1024 piksel giriş, aynı 493/106/106 veri bölmesi, 35 epoch üst sınırı ve 10 epoch erken durdurma kullanacak deney notebook'u hazırlandı.
+
+106 doğrulama panoramasındaki ortak FDI-bulgu karşılaştırmasında YOLO26m Macro AP %45,50, precision %52,34, recall %51,67, Macro F1 %51,23; RT-DETR-L için sırasıyla %35,32, %40,79, %52,40 ve %42,12 ölçüldü. RT-DETR-L'nin recall değeri az miktarda yüksek olsa da Macro F1'i 9,11 yüzde puan daha düşük. Mevcut YOLO26m bulgu modeli ve önceki doğrulama eşikleri nihai masaüstü çözümü olarak korunuyor. RT-DETR sonuçları Colab ekranındaki yuvarlanmış doğrulama değerleridir; resmi test ölçümü ve epoch geçmişi henüz kaydedilmemiştir. [Deney sonucu](results/rtdetr_findings/README.md).

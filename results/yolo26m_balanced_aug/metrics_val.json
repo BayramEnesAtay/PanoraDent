@@ -1,0 +1,47 @@
+{
+  "model": "yolo26m-balanced-aug-periapical",
+  "split": "val",
+  "images": 106,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Impacted",
+      "labels": 91,
+      "precision": 0.7720603899524179,
+      "recall": 0.8791208791208791,
+      "mAP50": 0.8532681053512918,
+      "mAP50_95": 0.4427831364078999
+    },
+    {
+      "class_id": 1,
+      "class_name": "Caries",
+      "labels": 328,
+      "precision": 0.3882185711336375,
+      "recall": 0.6463414634146342,
+      "mAP50": 0.47813954503146455,
+      "mAP50_95": 0.31165797827270436
+    },
+    {
+      "class_id": 2,
+      "class_name": "Periapical Lesion",
+      "labels": 24,
+      "precision": 0.37382634852116103,
+      "recall": 0.19956724150677668,
+      "mAP50": 0.19030990507554574,
+      "mAP50_95": 0.11684085572017858
+    },
+    {
+      "class_id": 3,
+      "class_name": "Deep Caries",
+      "labels": 87,
+      "precision": 0.471465386344821,
+      "recall": 0.632183908045977,
+      "mAP50": 0.6178992347244178,
+      "mAP50_95": 0.3899937783391515
+    }
+  ],
+  "mAP50": 0.53490419754568,
+  "mAP50_95": 0.31531893718498355,
+  "precision": 0.5013926739880094,
+  "recall": 0.5893033730220667
+}

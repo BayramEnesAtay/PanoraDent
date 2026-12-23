@@ -1,0 +1,120 @@
+{
+  "split": "val",
+  "images": 106,
+  "results": [
+    {
+      "model": "yolo26m_960",
+      "macro_AP": 0.45501991218674176,
+      "macro_precision": 0.5233778606239237,
+      "macro_recall": 0.5167304573055204,
+      "macro_F1": 0.5122982083645571,
+      "per_class": [
+        {
+          "class_name": "impacted",
+          "support": 91,
+          "AP": 0.8134168833334988,
+          "threshold": 0.39,
+          "precision": 0.8064516129032258,
+          "recall": 0.8241758241758241,
+          "F1": 0.8152173913043478,
+          "TP": 75,
+          "FP": 18,
+          "FN": 16
+        },
+        {
+          "class_name": "caries",
+          "support": 328,
+          "AP": 0.41272730598550017,
+          "threshold": 0.14,
+          "precision": 0.3757828810020877,
+          "recall": 0.5487804878048781,
+          "F1": 0.44609665427509293,
+          "TP": 180,
+          "FP": 299,
+          "FN": 148
+        },
+        {
+          "class_name": "periapical_lesion",
+          "support": 24,
+          "AP": 0.2025840544418355,
+          "threshold": 0.15,
+          "precision": 0.3888888888888889,
+          "recall": 0.2916666666666667,
+          "F1": 0.3333333333333333,
+          "TP": 7,
+          "FP": 11,
+          "FN": 17
+        },
+        {
+          "class_name": "deep_caries",
+          "support": 87,
+          "AP": 0.3913514049861325,
+          "threshold": 0.26,
+          "precision": 0.5223880597014925,
+          "recall": 0.40229885057471265,
+          "F1": 0.45454545454545453,
+          "TP": 35,
+          "FP": 32,
+          "FN": 52
+        }
+      ]
+    },
+    {
+      "model": "yolo26m_balanced_aug_periapical",
+      "macro_AP": 0.44426707625176587,
+      "macro_precision": 0.5821267553584627,
+      "macro_recall": 0.46145893985465053,
+      "macro_F1": 0.4892395750452202,
+      "per_class": [
+        {
+          "class_name": "impacted",
+          "support": 91,
+          "AP": 0.7970966253113603,
+          "threshold": 0.45,
+          "precision": 0.8536585365853658,
+          "recall": 0.7692307692307693,
+          "F1": 0.8092485549132948,
+          "TP": 70,
+          "FP": 12,
+          "FN": 21
+        },
+        {
+          "class_name": "caries",
+          "support": 328,
+          "AP": 0.45157897989835294,
+          "threshold": 0.21,
+          "precision": 0.4066666666666667,
+          "recall": 0.5579268292682927,
+          "F1": 0.4704370179948586,
+          "TP": 183,
+          "FP": 267,
+          "FN": 145
+        },
+        {
+          "class_name": "periapical_lesion",
+          "support": 24,
+          "AP": 0.14738891259294867,
+          "threshold": 0.13,
+          "precision": 0.25,
+          "recall": 0.20833333333333334,
+          "F1": 0.22727272727272727,
+          "TP": 5,
+          "FP": 15,
+          "FN": 19
+        },
+        {
+          "class_name": "deep_caries",
+          "support": 87,
+          "AP": 0.3810037872044016,
+          "threshold": 0.57,
+          "precision": 0.8181818181818182,
+          "recall": 0.3103448275862069,
+          "F1": 0.45,
+          "TP": 27,
+          "FP": 6,
+          "FN": 60
+        }
+      ]
+    }
+  ]
+}

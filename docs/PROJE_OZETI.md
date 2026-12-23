@@ -27,6 +27,10 @@ DENTEX'in 705 bulgu etiketli panoraması 493/106/106 olarak bölündü. Diş ver
 
 Doğrulamada ve testte daha yüksek Macro F1 veren ikinci yaklaşım masaüstü prototipi için seçildi. Bulgular, maskelerle örtüşme oranına göre FDI kodlarına bağlanacak.
 
+## 5. İyileştirme deneyleri ve son karar
+
+Dengeli örnekleme ve veri artırımıyla yapılan YOLO26m ince ayarı (%48,92 Macro F1) ve transformer tabanlı RT-DETR-L (%42,12 Macro F1), ortak doğrulamada önceki YOLO26m'nin %51,23 Macro F1 değerini geçemedi. Eşik taramasında test F1 %44,51'den %45,13'e çıksa da 33 ek doğru bulguya karşılık 100 ek yanlış pozitif üretildi. Bu nedenle mevcut YOLO26m-seg + YOLO26m mimarisi ve ilk bulgu eşikleri korundu. RT-DETR-L için yalnızca doğrulama sonucu mevcuttur.
+
 ## Sınırlılıklar ve sonraki adım
 
 Bitişik dişlerde FDI tekrarları ve özellikle periapikal lezyonda düşük performans gözlendi. Model ağırlıkları doğrulama sonuçlarına göre seçildi. Sonraki adım maskeleri ve diş bazlı bulgu tahminlerini mevcut masaüstü arayüzüne entegre etmek ve uygulamayı uçtan uca test etmektir. Çalışma bir ders projesi ve araştırma prototipidir.

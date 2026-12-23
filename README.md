@@ -17,6 +17,8 @@ notebooks/
   07_train_tooth_findings.ipynb  Colab: panorama finding detection
   08_train_resnet50_findings.ipynb  Colab: multi-label tooth classification
   09_compare_end_to_end_findings.ipynb  Colab: shared FDI and finding evaluation
+  11_finetune_yolo26m_findings_balanced.ipynb  Colab: balanced fine-tuning and shared validation
+  12_train_rtdetr_findings.ipynb  Colab: RT-DETR-L and shared validation
   dataset_exploration.py      Inspect source annotation files
 src/
   convert_dentex.py          Local DENTEX conversion pipeline
@@ -83,8 +85,20 @@ The detection dataset retains the split assignments of 260 exact-image matches w
 [Notebook 09](notebooks/09_compare_end_to_end_findings.ipynb) compares the two finding pipelines on the same 106 validation and 106 test panoramas using predicted YOLO26m-seg tooth masks and FDI codes. YOLO26m finding detection with FDI matching achieved 50.79% validation macro F1 and 44.51% test macro F1; the ResNet50 pipeline achieved 44.70% and 43.40%, respectively. The YOLO finding pipeline is selected for the planned desktop integration.
 
 - [End-to-end protocol and results](results/end_to_end_findings/)
-- [Visual project flow (two-page PDF, Turkish)](docs/PROJE_AKISI.pdf)
+- [Visual project flow (three-page PDF, Turkish)](docs/PROJE_AKISI.pdf)
 - [Written project summary (Turkish)](docs/PROJE_OZETI.md)
+
+## Balanced fine-tuning experiment
+
+[Notebook 11](notebooks/11_finetune_yolo26m_findings_balanced.ipynb) fine-tunes the original finding weights with rare-class oversampling and conservative augmentation. On the same 106 validation panoramas, macro F1 decreased from 51.23% to 48.92% despite higher precision and caries F1. The previous model was retained. See the [experiment report and original outputs](results/yolo26m_balanced_aug/).
+
+## Finding decision thresholds
+
+The original finding detector was evaluated with refined validation F1 thresholds (0.39, 0.14, 0.15, 0.26). Test macro F1 moved from 44.51% to 45.13%, but the 33 additional true positives came with 100 additional false positives. The previous thresholds were retained for desktop use. See the [threshold comparison](results/finding_thresholds/).
+
+## Transformer-based alternative
+
+[Notebook 12](notebooks/12_train_rtdetr_findings.ipynb) evaluates RT-DETR-L at 1024 pixels. It obtained 42.12% validation macro F1 on the same 106 panoramas versus 51.23% for the existing YOLO26m finding detector. The original YOLO pipeline and thresholds were retained. See the [rounded validation results](results/rtdetr_findings/).
 
 ## Reproduce the recorded tooth-detector experiment
 

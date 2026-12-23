@@ -1,0 +1,21 @@
+{
+  "selected_on": "val",
+  "weights_sha256": {
+    "base": "db70285f1090b9b8dfeffb55c7d8fe6c4cfd68bb6b89950336cdb5baa7429662",
+    "finetuned": "2c06a1c621be5caae45d5fbe098d20c145cdf1406c44e8f0647be5ab66e17c00"
+  },
+  "thresholds": {
+    "yolo26m_960": [
+      0.39,
+      0.14,
+      0.15,
+      0.26
+    ],
+    "yolo26m_balanced_aug_periapical": [
+      0.45,
+      0.21,
+      0.13,
+      0.57
+    ]
+  }
+}
