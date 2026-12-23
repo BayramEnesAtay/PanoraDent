@@ -16,6 +16,7 @@ notebooks/
   06_compare_segmentation_coco.ipynb  Colab: common segmentation evaluation
   07_train_tooth_findings.ipynb  Colab: panorama finding detection
   08_train_resnet50_findings.ipynb  Colab: multi-label tooth classification
+  09_compare_end_to_end_findings.ipynb  Colab: shared FDI and finding evaluation
   dataset_exploration.py      Inspect source annotation files
 src/
   convert_dentex.py          Local DENTEX conversion pipeline
@@ -77,6 +78,14 @@ The detection dataset retains the split assignments of 260 exact-image matches w
 - [YOLO26m finding results](results/yolo26m_findings/)
 - [ResNet50 crop classification results](results/resnet50_findings/)
 
+## End-to-end finding comparison
+
+[Notebook 09](notebooks/09_compare_end_to_end_findings.ipynb) compares the two finding pipelines on the same 106 validation and 106 test panoramas using predicted YOLO26m-seg tooth masks and FDI codes. YOLO26m finding detection with FDI matching achieved 50.79% validation macro F1 and 44.51% test macro F1; the ResNet50 pipeline achieved 44.70% and 43.40%, respectively. The YOLO finding pipeline is selected for the planned desktop integration.
+
+- [End-to-end protocol and results](results/end_to_end_findings/)
+- [Visual project flow (two-page PDF, Turkish)](docs/PROJE_AKISI.pdf)
+- [Written project summary (Turkish)](docs/PROJE_OZETI.md)
+
 ## Reproduce the recorded tooth-detector experiment
 
 1. Open [`01_prepare_data.ipynb`](notebooks/01_prepare_data.ipynb) in Google Colab. It uses an existing `/MyDrive/DENTEX/datasets/teeth_v1.zip` when available. Otherwise it builds that package from `dentex_teeth_subset.zip` uploaded to Colab or stored in Drive under `raw/`; if neither exists, it downloads the official training archive. Update `drive_root` in the first configuration cell if your Drive layout differs.
@@ -121,6 +130,6 @@ The local converter creates `tooth_yolo/`, `finding_yolo/`, and `diagnosis_crops
 
 ## Desktop demonstration status
 
-The desktop application is maintained on the feature/desktop-interface branch. Its current inference pipeline uses the original tooth detector. Integration of segmentation and finding models is planned.
+The desktop application is maintained on the feature/desktop-interface branch. Its current inference pipeline uses the original tooth detector. The selected YOLO26m-seg and YOLO26m finding pipeline is ready for planned desktop integration.
 
 This is a research prototype for visualizing model predictions, not a clinical diagnostic tool.

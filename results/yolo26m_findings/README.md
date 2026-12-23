@@ -10,3 +10,5 @@ The model detects four abnormal-tooth categories on panoramic radiographs. The d
 | Recall | 58.41% | 53.48% |
 
 Class-level results are available in the CSV exports. A finding refers to the annotated abnormal tooth region.
+
+See the [end-to-end FDI and finding comparison](../end_to_end_findings/) for the selected pipeline and tooth-level scores.

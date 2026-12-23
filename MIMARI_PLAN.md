@@ -77,4 +77,17 @@ DENTEX tanı alt kümesindeki 705 röntgen 493/106/106 olarak bölündü. Diş m
 
 İkinci deney mevcut etiketlerden üretilen 9.627 diş görüntüsünde ResNet50 çok etiketli sınıflandırma. Dişin FDI kodu metadata olarak saklandı. 6.873/1.500/1.254 diş örneği aynı panoramik bölmelerden geliyor. %25 çevre payı ve ağırlıklı BCE kullanıldı. En iyi epoch 32. Macro AP doğrulamada %69,88, testte %65,53; macro F1 doğrulamada %69,26 ve testte %61,69. Eşikler doğrulama F1'ine göre seçildi ve testte sabit tutuldu. [Sınıflandırıcı sonuçları](results/resnet50_findings/)
 
-Sonraki iş segmentasyon modelinin tahmin ettiği diş maskelerinden aynı kırpma protokolüyle kesit çıkarıp ResNet50'yi uygulamak. Tam panorama üzerinde FDI ve bulgu çiftlerini karşılaştır; mevcut YOLO26m bulgu dedektörünü de aynı birimle ölç. Böylece uygulamanın bulgu modelini seçebiliriz.
+## 5. Uçtan uca bulgu karşılaştırması ve mimari seçimi
+
+Aynı YOLO26m-seg tahminleriyle iki bulgu modelini 106 doğrulama ve 106 test panoramasında FDI-bulgu çifti düzeyinde ölçtük. ResNet50 tahmin edilen maskeden %25 paylı kesit kullanırken YOLO26m tam panoramadan bulgu kutusu üretir. Bulgu kutusu, maske-kutu IoU değeri en az 0,20 olan en uyumlu dişe atanır. Her iki yaklaşımda eşikler testten önce sabitlendi.
+
+| Mimari | Doğrulama Macro F1 | Test Macro F1 | Test Macro AP |
+| --- | ---: | ---: | ---: |
+| YOLO26m-seg + ResNet50 | %44,70 | %43,40 | %39,94 |
+| YOLO26m-seg + YOLO26m | **%50,79** | **%44,51** | **%42,50** |
+
+Birleşik sistem için ikinci yaklaşım seçildi. Test farkı küçük, ResNet50 genel recall ve periapikal lezyon F1'inde önde. 519 bulgulu FDI slotunun 495'i segmentasyon tahminlerinde mevcut (%95,38 kapsama); bu ölçüm lokalizasyon doğruluğunu tek başına göstermez. Periapikal lezyonun düşük performansı ve tekrarlanan FDI tahminleri uygulama sınırlılıklarıdır.
+
+[Ortak değerlendirme sonuçları](results/end_to_end_findings/README.md) · [Proje özeti](docs/PROJE_OZETI.md)
+
+Sonraki aşama seçilen iki YOLO modelini masaüstü arayüzüne entegre etmek, diş maskelerini ve bulguları birlikte göstermek, CPU tahmin süresini ve uygulama davranışını ölçmektir.

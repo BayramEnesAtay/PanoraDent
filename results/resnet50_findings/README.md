@@ -9,4 +9,4 @@ The classifier learns four independently labelled findings from tooth crops. It 
 | Macro recall | 67.23% | 55.85% |
 | Macro F1 | 69.26% | 61.69% |
 
-The validation F1-selected thresholds are recorded in thresholds_val.json: impacted 0.40, caries 0.50, periapical lesion 0.90, and deep caries 0.30. The test evaluation uses these fixed thresholds. These classification scores use the prepared tooth crops; a full-panorama pipeline evaluation remains to be performed with predicted tooth localization and FDI.
+The validation F1-selected thresholds are recorded in thresholds_val.json: impacted 0.40, caries 0.50, periapical lesion 0.90, and deep caries 0.30. The test evaluation uses these fixed thresholds. These classification scores use the prepared tooth crops; the [full-panorama pipeline evaluation](../end_to_end_findings/) uses predicted tooth localization and FDI and is reported separately.
